@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romchi - Eshik va Deraza Kalkulyatori</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-left">
+            <span class="time" id="current-time">14:57</span>
+            <span class="battery-saver">🔋</span>
+        </div>
+        <div class="top-center">
+            <span class="network">4G</span>
+            <span class="wifi">📶</span>
+            <span class="bluetooth">📡</span>
+        </div>
+        <div class="top-right">
+            <span class="battery">73%</span>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="app-header">
+                <div class="app-icon">
+                    <div class="icon-content">RomChi</div>
+                </div>
+                <h1 class="app-name">Romchi</h1>
+                <p class="app-subtitle">Eshik va Deraza Kalkulyatori</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item" data-screen="settings">
+                    <div class="menu-icon">⚙️</div>
+                    <span>Sozlamalar</span>
+                </div>
+                <div class="menu-item" data-screen="styles">
+                    <div class="menu-icon">🪟</div>
+                    <span>Fasonlar</span>
+                </div>
+                <div class="menu-item" data-screen="drawing">
+                    <div class="menu-icon">✏️</div>
+                    <span>Mustaqil chizma</span>
+                </div>
+                <div class="menu-item" data-screen="expenses">
+                    <div class="menu-icon">💰</div>
+                    <span>Xarajatlar</span>
+                </div>
+                <div class="menu-item" data-screen="orders">
+                    <div class="menu-icon">📋</div>
+                    <span>Buyurtmalar</span>
+                </div>
+                <div class="menu-item" data-screen="pdf">
+                    <div class="menu-icon">📄</div>
+                    <span>PDF ko'rish</span>
+                </div>
+                <div class="menu-item" data-screen="calculator">
+                    <div class="menu-icon">🔢</div>
+                    <span>Kalkulyator</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">←</button>
+                <h2>Sozlamalar</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>Material tanlash</h3>
+                    <div class="material-buttons">
+                        <button class="material-btn active" data-material="alumin">Alumin</button>
+                        <button class="material-btn" data-material="plastik">Plastik</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Qavat tanlash</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="single-layer">
+                        <span>Bir qavat</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="double-layer" checked>
+                        <span>Ikki qavat</span>
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Rang tanlash</h3>
+                    <button class="color-btn">
+                        Oq + Oq <span>▼</span>
+                    </button>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Brend tanlash</h3>
+                    <div class="brand-grid">
+                        <div class="brand-item" data-brand="akfa">
+                            <div class="brand-logo akfa">akfa</div>
+                        </div>
+                        <div class="brand-item" data-brand="retpen">
+                            <div class="brand-logo retpen">RETPEN</div>
+                        </div>
+                        <div class="brand-item" data-brand="alubest">
+                            <div class="brand-logo alubest">ALUBEST</div>
+                        </div>
+                        <div class="brand-item" data-brand="alutex">
+                            <div class="brand-logo alutex">alutex</div>
+                        </div>
+                        <div class="brand-item" data-brand="ekopen">
+                            <div class="brand-logo ekopen">Ekopen</div>
+                        </div>
+                        <div class="brand-item" data-brand="romchi">
+                            <div class="brand-logo romchi">Romchi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="waste" checked>
+                        <span>Atxod uchun +3%</span>
+                    </label>
+                    <button class="action-btn">Aldox</button>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="balcony">
+                        <span>Balkon</span>
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Eshik ochiladigan qismi profilini tanlang</h3>
+                    <div class="profile-selector">
+                        <div class="profile-icon active" data-profile="1">
+                            <svg viewBox="0 0 100 100">
+                                <rect x="10" y="10" width="80" height="80" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="profile-icon" data-profile="2">
+                            <svg viewBox="0 0 100 100">
+                                <rect x="10" y="10" width="80" height="80" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <line x1="50" y1="10" x2="50" y2="90" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Styles Screen -->
+        <div id="styles-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">←</button>
+                <h2>Fasonlar</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            
+            <div class="styles-content">
+                <div class="type-selector">
+                    <div class="type-item active" data-type="deraza">
+                        <div class="type-icon">🪟</div>
+                        <span>Deraza</span>
+                    </div>
+                    <div class="type-item" data-type="eshik">
+                        <div class="type-icon">🚪</div>
+                        <span>Eshik</span>
+                    </div>
+                    <div class="type-item" data-type="fortchka">
+                        <div class="type-icon">🪟</div>
+                        <span>Fortchka</span>
+                    </div>
+                </div>
+
+                <div class="styles-preview">
+                    <div class="preview-area" id="preview-area"></div>
+                </div>
+
+                <div class="styles-grid">
+                    <div class="style-item" data-style="1">
+                        <div class="style-preview">
+                            <div class="window-frame">
+                                <div class="pane"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="style-item" data-style="2">
+                        <div class="style-preview">
+                            <div class="window-frame">
+                                <div class="pane left"></div>
+                                <div class="pane right"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="style-item" data-style="3">
+                        <div class="style-preview">
+                            <div class="window-frame">
+                                <div class="pane top"></div>
+                                <div class="pane bottom"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="style-item" data-style="4">
+                        <div class="style-preview">
+                            <div class="window-frame">
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="style-item" data-style="5">
+                        <div class="style-preview">
+                            <div class="window-frame">
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="style-item" data-style="6">
+                        <div class="style-preview">
+                            <div class="window-frame">
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                                <div class="pane"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawing Screen -->
+        <div id="drawing-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">←</button>
+                <h2>Mustaqil chizma</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            
+            <div class="drawing-toolbar">
+                <button class="tool-btn">│</button>
+                <button class="tool-btn">✕</button>
+                <button class="tool-btn">□</button>
+                <button class="tool-btn">☰</button>
+                <button class="tool-btn">🗑️</button>
+                <button class="tool-btn">→</button>
+            </div>
+            
+            <div class="window-styles-toolbar">
+                <div class="window-style-btn" data-style="single">□</div>
+                <div class="window-style-btn" data-style="double-h">▬</div>
+                <div class="window-style-btn" data-style="double-v">▐</div>
+                <div class="window-style-btn" data-style="cross">╬</div>
+                <div class="window-style-btn" data-style="grid">☷</div>
+                <button class="tool-btn">⚙️</button>
+            </div>
+            
+            <div class="undo-redo">
+                <button class="tool-btn">↶</button>
+                <button class="tool-btn">↷</button>
+            </div>
+            
+            <div class="dimensions-input">
+                <div class="dim-input-group">
+                    <label>Umumiy balandlik (mm):</label>
+                    <input type="number" id="total-height" value="1800" min="100" step="10" oninput="updateDrawing()">
+                    <span class="dim-unit">mm</span>
+                </div>
+                <div class="dim-input-group">
+                    <label>Umumiy kenglik (mm):</label>
+                    <input type="number" id="total-width" value="2000" min="100" step="10" oninput="updateDrawing()">
+                    <span class="dim-unit">mm</span>
+                </div>
+                <div class="dim-input-group">
+                    <label>Yuqori qism balandligi (mm):</label>
+                    <input type="number" id="top-height" value="450" min="0" step="10" oninput="updateDrawing()">
+                    <span class="dim-unit">mm</span>
+                </div>
+                <div class="dim-input-group">
+                    <label>Pastki qism balandligi (mm):</label>
+                    <input type="number" id="bottom-height" value="1350" min="100" step="10" oninput="updateDrawing()">
+                    <span class="dim-unit">mm</span>
+                </div>
+                <div class="dim-result">
+                    <div class="result-item">
+                        <span>Kvadrat metr:</span>
+                        <span id="square-meters" class="result-value">3.60 m²</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Perimetr:</span>
+                        <span id="perimeter" class="result-value">7.60 m</span>
+                    </div>
+                    <button class="add-order-btn" onclick="addOrderFromDrawing()">Buyurtmaga qo'shish</button>
+                </div>
+            </div>
+            
+            <div class="drawing-canvas" id="drawing-canvas">
+                <svg id="window-svg" viewBox="0 0 2000 1800">
+                    <!-- Window frame -->
+                    <rect x="50" y="50" width="1900" height="1700" fill="#8B4513" stroke="#654321" stroke-width="10"/>
+                    
+                    <!-- Top section - 3 panes -->
+                    <rect x="100" y="100" width="600" height="400" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                    <rect x="700" y="100" width="600" height="400" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                    <rect x="1300" y="100" width="600" height="400" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                    
+                    <!-- Bottom section - 3 panes -->
+                    <rect x="100" y="550" width="500" height="1300" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                    <line x1="100" y1="550" x2="600" y2="1850" stroke="#000" stroke-width="2"/>
+                    <line x1="600" y1="550" x2="100" y2="1850" stroke="#000" stroke-width="2"/>
+                    
+                    <rect x="650" y="550" width="700" height="1300" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                    
+                    <rect x="1400" y="550" width="500" height="1300" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                    <line x1="1400" y1="550" x2="1900" y2="1850" stroke="#000" stroke-width="2"/>
+                    <line x1="1900" y1="550" x2="1400" y2="1850" stroke="#000" stroke-width="2"/>
+                    
+                    <!-- Dimensions -->
+                    <text id="dim-total-height" x="50" y="900" fill="#000" font-size="40" font-weight="bold">1800</text>
+                    <text id="dim-bottom-height" x="50" y="1200" fill="#000" font-size="40" font-weight="bold">1350</text>
+                    <text id="dim-top-height" x="50" y="350" fill="#000" font-size="40" font-weight="bold">450</text>
+                    <text x="300" y="1950" fill="#000" font-size="40" font-weight="bold">500</text>
+                    <text x="950" y="1950" fill="#000" font-size="40" font-weight="bold">334</text>
+                    <text x="1150" y="1950" fill="#000" font-size="40" font-weight="bold">333</text>
+                    <text x="1650" y="1950" fill="#000" font-size="40" font-weight="bold">500</text>
+                    <text id="dim-total-width" x="950" y="1950" fill="#000" font-size="40" font-weight="bold">2000</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Expenses Screen -->
+        <div id="expenses-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">←</button>
+                <h2>Xarajatlar</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            
+            <div class="expenses-content">
+                <div class="expenses-dimensions">
+                    <h3>O'lchamlarni kiriting</h3>
+                    <div class="dim-input-group">
+                        <label>Kenglik (mm):</label>
+                        <input type="number" id="exp-width" value="2000" min="100" step="10" oninput="updateExpenses()">
+                        <span class="dim-unit">mm</span>
+                    </div>
+                    <div class="dim-input-group">
+                        <label>Balandlik (mm):</label>
+                        <input type="number" id="exp-height" value="1800" min="100" step="10" oninput="updateExpenses()">
+                        <span class="dim-unit">mm</span>
+                    </div>
+                </div>
+                
+                <div class="expense-item">
+                    <div class="expense-icon">6000 QVT Kosa</div>
+                    <div class="expense-details">
+                        <div class="expense-measure">1506 x 4</div>
+                        <div class="expense-result">
+                            <span class="result-green">= 6.024 m</span>
+                            <span class="result-green">= 171 629 so'm</span>
+                            <span class="result-green">= $ 13.51</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expense-item">
+                    <div class="expense-icon">6000 QVT Urta</div>
+                    <div class="expense-details">
+                        <div class="expense-measure">1404 x 2</div>
+                        <div class="expense-result">
+                            <span class="result-green">= 2.808 m</span>
+                            <span class="result-green">= 89 988 so'm</span>
+                            <span class="result-green">= $ 7.08</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expense-item">
+                    <div class="expense-icon">6000 QVT Kanot</div>
+                    <div class="expense-details">
+                        <div class="expense-measure">483 x 2</div>
+                        <div class="expense-measure">1425 x 2</div>
+                        <div class="expense-result">
+                            <span class="result-green">= 3.816 m</span>
+                            <span class="result-green">= 122 291 so'm</span>
+                            <span class="result-green">= $ 9.62</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expense-item">
+                    <div class="expense-icon">Plastik shtapik paket</div>
+                    <div class="expense-details">
+                        <div class="expense-measure">433 x 4</div>
+                    </div>
+                </div>
+                
+                <div class="expense-summary">
+                    <div class="summary-left">
+                        <div class="summary-icon">$</div>
+                        <div class="summary-text">
+                            <div class="summary-title">Umumiy narx</div>
+                            <div class="summary-price">2 101 376 so'm</div>
+                            <div class="summary-price-usd">$ 165.36</div>
+                        </div>
+                    </div>
+                    <div class="summary-right">
+                        <div class="summary-row">
+                            <span>Tannarx $ 103.35</span>
+                            <span>1 313 360 so'm</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Foyda $ 62.01</span>
+                            <span>788 016 so'm</span>
+                        </div>
+                        <button class="edit-btn">✏️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Screen -->
+        <div id="orders-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">←</button>
+                <h2>Buyurtmalar</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            
+            <div class="orders-content">
+                <div class="order-item">
+                    <div class="order-image">
+                        <svg viewBox="0 0 1200 2000" class="order-svg">
+                            <rect x="50" y="50" width="1100" height="1900" fill="#555" stroke="#333" stroke-width="10"/>
+                            <rect x="100" y="100" width="200" height="1800" fill="#87CEEB" stroke="#555" stroke-width="6"/>
+                            <rect x="350" y="100" width="800" height="1800" fill="#87CEEB" stroke="#555" stroke-width="6"/>
+                            <rect x="50" y="50" width="1100" height="400" fill="#87CEEB" stroke="#555" stroke-width="6"/>
+                        </svg>
+                        <div class="order-quantity">x1</div>
+                    </div>
+                    <div class="order-controls">
+                        <button class="order-btn delete">🗑️</button>
+                        <button class="order-btn">+</button>
+                        <button class="order-btn">-</button>
+                        <button class="order-btn">📋</button>
+                    </div>
+                    <div class="order-price">
+                        <div>= 10 870 301 so'm</div>
+                        <div>= $855.39</div>
+                    </div>
+                </div>
+                
+                <div class="order-item">
+                    <div class="order-image">
+                        <svg viewBox="0 0 2000 1800" class="order-svg">
+                            <rect x="50" y="50" width="1900" height="1700" fill="#8B4513" stroke="#654321" stroke-width="10"/>
+                            <rect x="100" y="100" width="450" height="350" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                            <rect x="550" y="100" width="450" height="350" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                            <rect x="1000" y="100" width="450" height="350" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                            <rect x="1450" y="100" width="450" height="350" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                            <rect x="100" y="500" width="450" height="1300" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                            <rect x="550" y="500" width="400" height="1300" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                            <line x1="550" y1="500" x2="950" y2="1800" stroke="#000" stroke-width="2"/>
+                            <line x1="950" y1="500" x2="550" y2="1800" stroke="#000" stroke-width="2"/>
+                            <rect x="1000" y="500" width="400" height="1300" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                            <line x1="1000" y1="500" x2="1400" y2="1800" stroke="#000" stroke-width="2"/>
+                            <line x1="1400" y1="500" x2="1000" y2="1800" stroke="#000" stroke-width="2"/>
+                            <rect x="1450" y="500" width="450" height="1300" fill="#87CEEB" stroke="#8B4513" stroke-width="6"/>
+                        </svg>
+                        <div class="order-quantity">x1</div>
+                    </div>
+                    <div class="order-controls">
+                        <button class="order-btn delete">🗑️</button>
+                        <button class="order-btn">+</button>
+                        <button class="order-btn">-</button>
+                        <button class="order-btn">📋</button>
+                    </div>
+                    <div class="order-price">
+                        <div>= 2 911 562 so'm</div>
+                        <div>= $229.11</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PDF Screen -->
+        <div id="pdf-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">←</button>
+                <h2>PDF fayl</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            
+            <div class="pdf-content">
+                <div class="pdf-section">
+                    <h3>Umumiy narx</h3>
+                    <div class="pdf-row">
+                        <span>Soni:</span>
+                        <span>1</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Boshlang'ich narx:</span>
+                        <span>6 819 775 so'm</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Chegirma:</span>
+                        <span>0 so'm</span>
+                    </div>
+                    <div class="pdf-row highlight">
+                        <span>Kelishilgan narx:</span>
+                        <span>6 819 775 so'm</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Qo'shimcha ma'lumot:</span>
+                        <span>Noma'lum</span>
+                    </div>
+                </div>
+                
+                <div class="pdf-window-diagram">
+                    <svg viewBox="0 0 2500 2000" class="pdf-svg">
+                        <rect x="50" y="50" width="2400" height="1900" fill="#333" stroke="#000" stroke-width="15"/>
+                        <rect x="100" y="100" width="600" height="1400" fill="#87CEEB" stroke="#333" stroke-width="8"/>
+                        <rect x="700" y="100" width="1100" height="1400" fill="#87CEEB" stroke="#333" stroke-width="8"/>
+                        <rect x="1800" y="100" width="600" height="1400" fill="#87CEEB" stroke="#333" stroke-width="8"/>
+                        <rect x="100" y="1550" width="600" height="400" fill="#87CEEB" stroke="#333" stroke-width="8"/>
+                        <rect x="700" y="1550" width="1100" height="400" fill="#87CEEB" stroke="#333" stroke-width="8"/>
+                        <rect x="1800" y="1550" width="600" height="400" fill="#87CEEB" stroke="#333" stroke-width="8"/>
+                        <text x="1250" y="50" fill="#000" font-size="60" font-weight="bold" text-anchor="middle">2000</text>
+                        <text x="50" y="1000" fill="#000" font-size="60" font-weight="bold">2000</text>
+                        <text x="400" y="750" fill="#000" font-size="50" font-weight="bold">650</text>
+                        <text x="1250" y="750" fill="#000" font-size="50" font-weight="bold">1200</text>
+                        <text x="2100" y="750" fill="#000" font-size="50" font-weight="bold">650</text>
+                        <text x="50" y="500" fill="#000" font-size="50" font-weight="bold">1500</text>
+                        <text x="50" y="1750" fill="#000" font-size="50" font-weight="bold">500</text>
+                    </svg>
+                </div>
+                
+                <div class="pdf-section">
+                    <h3>Batafsil ma'lumot</h3>
+                    <div class="pdf-row">
+                        <span>Brend:</span>
+                        <span>Akfa</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Profil turi:</span>
+                        <span>Plastik</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Rangi:</span>
+                        <span>Mokriy asfalt</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Oynasi:</span>
+                        <span>Energiya + Oq 4mm</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Metall:</span>
+                        <span>Bor</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Tokcha:</span>
+                        <span>Akfa, 25</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Kvadrati:</span>
+                        <span>5.00 m²</span>
+                    </div>
+                    <div class="pdf-row">
+                        <span>Soni:</span>
+                        <span>1</span>
+                    </div>
+                    <div class="pdf-row highlight">
+                        <span>Narxi:</span>
+                        <span>6 819 775 so'm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Screen -->
+        <div id="calculator-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" onclick="showScreen('home')">←</button>
+                <h2>Kalkulyator</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            
+            <div class="calculator-content">
+                <div class="calculator-display">
+                    <div class="calc-expression" id="calc-expression"></div>
+                    <div class="calc-result" id="calc-result">0</div>
+                </div>
+                
+                <div class="calculator-buttons">
+                    <button class="calc-btn function" onclick="clearCalc()">C</button>
+                    <button class="calc-btn function" onclick="clearEntry()">CE</button>
+                    <button class="calc-btn function" onclick="deleteLast()">⌫</button>
+                    <button class="calc-btn operator" onclick="inputOperator('/')">÷</button>
+                    
+                    <button class="calc-btn number" onclick="inputNumber('7')">7</button>
+                    <button class="calc-btn number" onclick="inputNumber('8')">8</button>
+                    <button class="calc-btn number" onclick="inputNumber('9')">9</button>
+                    <button class="calc-btn operator" onclick="inputOperator('*')">×</button>
+                    
+                    <button class="calc-btn number" onclick="inputNumber('4')">4</button>
+                    <button class="calc-btn number" onclick="inputNumber('5')">5</button>
+                    <button class="calc-btn number" onclick="inputNumber('6')">6</button>
+                    <button class="calc-btn operator" onclick="inputOperator('-')">−</button>
+                    
+                    <button class="calc-btn number" onclick="inputNumber('1')">1</button>
+                    <button class="calc-btn number" onclick="inputNumber('2')">2</button>
+                    <button class="calc-btn number" onclick="inputNumber('3')">3</button>
+                    <button class="calc-btn operator" onclick="inputOperator('+')">+</button>
+                    
+                    <button class="calc-btn number zero" onclick="inputNumber('0')">0</button>
+                    <button class="calc-btn number" onclick="inputDecimal()">.</button>
+                    <button class="calc-btn equals" onclick="calculate()">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
